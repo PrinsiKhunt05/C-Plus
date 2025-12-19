@@ -1,0 +1,222 @@
+// Online C++ compiler to run C++ program online
+#include <iostream.h>
+struct Car
+{
+	char name[15];
+	char model[20];
+	int year;
+};
+
+class CarManager
+{
+	int num;
+
+public:
+	CarManager() { num = 0; }
+	Car cars[10];
+
+	// garage Function add cars
+	void inputCars(int num)
+	{
+		this->num = num;
+		for (int i = 0; i < num; i++)
+		{
+			cout << i + 1 << ")" << endl;
+
+			// Add Brand
+			cout << "Add Your Car's Brand : ";
+			cin >> cars[i].name;
+
+			// Add Model
+			cout << "Add Your Car's Model : ";
+			cin >> cars[i].model;
+
+			// Add Year
+			cout << "Add Your Car's Year : ";
+			cin >> cars[i].year;
+
+			cout << endl;
+		}
+	}
+	void back()
+	{
+		char MM;
+		int i;
+		cout << "Main Menu ";
+		char animation1[10] = {"(Y or N) :"};
+
+		for (i = 0; i < 10; i++)
+		{
+			delay(150);
+			cout << animation1[i];
+		}
+		cin >> MM;
+		if (MM == 'Y' || MM == 'y')
+		{
+			redirect(); // loading screen
+			main();
+		}
+		else if (MM == 'N' || MM == 'n')
+		{
+			clrscr();
+			cout << "You've ended the program please restart!!!";
+		}
+	}
+
+	/*void Addm(){
+	int i = 0;
+	cout << "Do you Want to Add more ?"
+	}*/
+
+	void garage()
+	{
+		int i, num;
+		clrscr();
+		// Text Animaton : --Welcome--
+		char animation2[16] = {"\t\t\t\t--WELCOME--"};
+		for (i = 0; i < 15; i++)
+		{
+			delay(150);
+			cout << animation2[i];
+		}
+		cout << endl;
+		cout << "How Many Cars You Want to add ? - ";
+		cin >> num;
+		inputCars(num); // function to add cars
+	}
+	// loading screen function
+	void redirect()
+	{
+		int i = 0;
+		clrscr();
+		cout << "Taking you to the Next page ^_^ ";
+		for (i = 0; i < 10; i++)
+		{
+			cout << " \\";
+			delay(100);
+			clrscr();
+			cout << "Taking you to the Next page ^_^ ";
+			cout << " |";
+			delay(100);
+			clrscr();
+			cout << "Taking you to the Next page ^_^ ";
+			cout << " /";
+			delay(100);
+			clrscr();
+			cout << "Taking you to the Next page ^_^ ";
+		}
+		clrscr();
+	}
+
+	void showCars()
+	{
+		clrscr();
+		// cout << num;
+		if (num == 0)
+		{
+			cout << "Please Add Car First" << endl;
+		}
+
+		else
+		{
+			// cout << num << endl;
+			for (int i = 0; i < num; i++)
+			{
+
+				cout << "\n"
+					 << ") " << endl;
+				cout << "Brand : " << cars[i].name << endl;
+				cout << "Model : " << cars[i].model << endl;
+				cout << "Year : " << cars[i].year << endl;
+			}
+		}
+
+		back();
+	}
+};
+CarManager Inc;
+
+void main()
+{
+	char response;
+	int option, i, num;
+	// char Name = '#',Model = '#';
+	// int Year = 0000;
+	clrscr();
+
+	// cars Inc; // object
+
+	char SW[20] = {"\t\t\t\tCar's Showroom\n"};
+
+	for (i = 0; i < 20; i++)
+	{
+		delay(150);
+		cout << SW[i];
+	}
+	// Option Nav
+	sleep(1);
+	cout << "Choose an option \n";
+	cout << "----------------------\n";
+	cout << "1) Tycoon Start up ?" << endl;
+	cout << "2) View Showroom" << endl;
+	cout << "----------------------\n\n";
+
+	// text animaton : Enter your option :
+	delay(500);
+	char animation[20] = {"Enter your Option : "};
+	for (i = 0; i < 20; i++)
+	{
+		delay(150);
+		cout << animation[i];
+	}
+
+	//
+	cin >> option;
+
+	switch (option) // switch
+	{
+	case 1: // case 1
+		cout << "\nSo you want to start up a Car_Showroom. $|_|$" << endl;
+
+		delay(500);
+
+		char animation1[10] = {"(Y or N) :"};
+
+		for (i = 0; i < 10; i++)
+		{
+			delay(150);
+			cout << animation1[i];
+		}
+
+		cin >> response;
+
+		// response
+		if (response == 'Y' || response == 'y')
+		{
+
+			// Inc.redirect(); // loading View
+			Inc.garage(); // Car Adding Garage
+			// Adding cars
+			Inc.back();
+		}
+
+		else if (response == 'N' || response == 'n')
+		{
+			cout << "Thank You Visit agian ^-^ ";
+		}
+
+		else
+		{
+			cout << "Unexpected Error *_*";
+		}
+		break;
+	// Case 2
+	case 2:
+
+		cout << Inc.cars[0].name;
+		Inc.showCars();
+
+	} // switch bracket over
+
+	getch();
+}

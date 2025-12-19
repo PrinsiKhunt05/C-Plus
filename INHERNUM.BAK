@@ -1,0 +1,69 @@
+#include <iostream>
+using namespace std;
+
+// Base class
+class Calculator {
+public:
+    // Overloaded method to take two integers and print the total
+    void total(int a, int b) {
+        cout << "Total: " << a + b << endl;
+    }
+
+    // Overloaded method to take three integers and print the total
+    void total(int a, int b, int c) {
+        cout << "Total: " << a + b + c << endl;
+    }
+
+    // Overloaded method to take four integers and print the total
+    void total(int a, int b, int c, int d) {
+        cout << "Total: " << a + b + c + d << endl;
+    }
+
+    // Method to take any number of integers and print the total
+    void total(int count) {
+        int sum = 0, num;
+        cout << "Enter " << count << " numbers: ";
+        for (int i = 0; i < count; i++) {
+            cin >> num;
+            sum += num;
+        }
+        cout << "Total: " << sum << endl;
+    }
+};
+
+int main() {
+    Calculator calc;
+    int choice, num1, num2, num3, num4;
+    char continueChoice;
+
+   // do {
+        // Ask the user for input
+        cout << "How many numbers do you want to sum? (2, 3, 4, or any number): ";
+        cin >> choice;
+
+        if (choice == 2) {
+            cout << "Enter two numbers: ";
+            cin >> num1 >> num2;
+            calc.total(num1, num2);
+        } else if (choice == 3) {
+            cout << "Enter three numbers: ";
+            cin >> num1 >> num2 >> num3;
+            calc.total(num1, num2, num3);
+        } else if (choice == 4) {
+            cout << "Enter four numbers: ";
+            cin >> num1 >> num2 >> num3 >> num4;
+            calc.total(num1, num2, num3, num4);
+        } else {
+            cout << "Invalid Input *_* plese enter a valid input"<< endl;
+        }
+        
+
+        cout << "Do you want to calculate again? (y/n): ";
+        cin >> continueChoice;
+
+ //   } while (continueChoice == 'y' || continueChoice == 'Y');
+
+    cout << "Thank you for using the PolyCalc!" << endl;
+
+    return 0;
+}

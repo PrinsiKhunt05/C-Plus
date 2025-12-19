@@ -1,0 +1,10 @@
+{
+  "files.associations": {
+    "LOAD.C": "cpp",
+    "array": "cpp",
+    "deque": "cpp",
+    "vector": "cpp",
+    "iostream": "cpp"
+  },
+  "C_Cpp.errorSquiggles": "enabled"
+}

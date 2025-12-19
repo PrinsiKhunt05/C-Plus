@@ -1,0 +1,38 @@
+/*
+void Price (const) ==
+clrscr();
+-----------------------
+1. Audi - (1.5k)
+//presave     |->Model,Year
+		 |->A4 |->2022
+2. Toyota - (1.3k)
+//presave     |->Model,     Year
+		 |->Corolla |->2021
+3. Ford - (1.2k)
+//presave     |->Model,     Year
+		 |->Mustang |->2020
+4. Honda - (1.1k)
+//presave     |-> Model,   Year
+		  |->Civic |->2019
+5. Bmw - (1.5k)
+//presave     |-> Model, Year
+		  |->X5  |->2023
+-----------------------
+
+1.Add Cars
+2.View Showroom
+3.Main Menu:
+
+Arraycars{Audi, Toyota, Ford, Honda, Bmw}
+
+option Nav
+
+1. Add cars
+	|-> View Godown/price -T- goto the price function
+
+	|-> Add |-> How Much |-> if Uinput == arraycars
+
+2. View Showroom
+	|-> View the added Cars.
+
+	Main Menu:
